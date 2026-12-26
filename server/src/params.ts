@@ -1,4 +1,6 @@
-// Input helpers shared by REST and GraphQL, so both follow the same rules.
+// Input helpers for values that JSON schema does not fully handle.
+// parseLimit is used by both APIs, so both cap limit the same way.
+// parseId is used by GraphQL, where ID arguments arrive as strings.
 
 const DEFAULT_LIMIT = 50;
 const MAX_LIMIT = 100;

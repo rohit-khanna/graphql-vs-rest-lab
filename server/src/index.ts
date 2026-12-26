@@ -8,6 +8,7 @@ import { technicianRoutes } from "./rest/technicians.ts";
 import { modelRoutes } from "./rest/models.ts";
 import { dashboardRoutes } from "./rest/dashboard.ts";
 import { runRoutes, RUNS_ROUTE } from "./rest/runs.ts";
+import { graphqlRoutes } from "./graphql/routes.ts";
 
 // Tell TypeScript that every request carries its own query function.
 declare module "fastify" {
@@ -23,7 +24,11 @@ const MAX_DB_LATENCY_MS = 50;
 // We keep it that way so response sizes in the web app are honest.
 const app = Fastify({ logger: true });
 
-app.decorateRequest("db", null as unknown as Query);
+// Fastify wants decorators declared up front. This placeholder is replaced by
+// the onRequest hook below on every request, so it only throws if that hook is skipped.
+app.decorateRequest("db", async () => {
+  throw new Error("request.db is set by the onRequest hook");
+});
 
 // Runs before every route: count the request, add network latency,
 // and give the request a query function that logs SQL to this run.
@@ -50,6 +55,7 @@ await app.register(technicianRoutes);
 await app.register(modelRoutes);
 await app.register(dashboardRoutes);
 await app.register(runRoutes);
+await app.register(graphqlRoutes);
 
 app.addHook("onClose", async () => {
   await closePool();

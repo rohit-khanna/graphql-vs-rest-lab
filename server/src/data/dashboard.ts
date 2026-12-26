@@ -1,4 +1,6 @@
 import type { Query } from "../db.ts";
+import { DEVICE_COLUMNS } from "./devices.ts";
+import type { DashboardDevice } from "./types.ts";
 
 // One SQL statement for the whole N+1 lab screen: devices, their model,
 // their alerts, and each alert's technician.
@@ -15,12 +17,12 @@ const DASHBOARD_SQL = `
       WHERE a.device_id = d.id
     )
   ) AS device
-  FROM (SELECT * FROM devices ORDER BY id LIMIT $1) d
+  FROM (SELECT ${DEVICE_COLUMNS} FROM devices ORDER BY id LIMIT $1) d
   JOIN device_models m ON m.id = d.model_id
   ORDER BY d.id
 `;
 
-export async function getDeviceDashboard(query: Query, limit: number) {
-  const rows = await query(DASHBOARD_SQL, [limit]);
+export async function getDeviceDashboard(query: Query, limit: number): Promise<DashboardDevice[]> {
+  const rows = await query<{ device: DashboardDevice }>(DASHBOARD_SQL, [limit]);
   return rows.map((row) => row.device);
 }

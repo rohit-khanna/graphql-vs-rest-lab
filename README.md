@@ -8,6 +8,10 @@ A small lab app. It loads the same device data in three ways and shows what each
 
 It counts HTTP requests and SQL queries for every run, so you can see the N+1 problem and how DataLoader fixes it.
 
+## Use case
+
+Use this lab when you need to choose between REST and GraphQL for an API, or to explain the difference to a team. Instead of opinions, it gives you numbers: requests, SQL queries, response size and time, all on the same data.
+
 All data is invented.
 
 ## Status
@@ -16,7 +20,7 @@ All data is invented.
 |---|---|
 | Database and seed data | Yes |
 | REST API | Yes |
-| GraphQL API | Not yet |
+| GraphQL API | Yes, with DataLoader off only |
 | Web app | Not yet |
 
 ## Requirements
@@ -58,6 +62,23 @@ npm run dev        # http://127.0.0.1:4000, restarts when files change
 | `GET /api/models/:id` | One device model (the browser may cache it for 60 seconds) |
 | `GET /api/device-dashboard?limit=50` | Devices with model, alerts and technicians, from one SQL query |
 | `GET /api/runs/:id` | Numbers recorded for one run (not counted itself) |
+
+## GraphQL API
+
+Open http://127.0.0.1:4000/graphql in your browser to use GraphiQL. It opens with the N+1 lab query and the headers ready to run.
+
+The schema is in `server/src/graphql/schema.graphql`.
+
+| Header | Meaning |
+|---|---|
+| `x-dataloader: off` | Nested fields send one SQL query per parent (shows the N+1 problem) |
+| `x-dataloader: on` | Default. Not ready yet: for now it returns an error |
+
+Try it:
+
+1. Run the query in GraphiQL.
+2. Open http://127.0.0.1:4000/api/runs/graphiql-1 to see 351 SQL queries.
+3. Change `x-run-id` in the Headers tab before the next run, or the counts add up.
 
 ## Measuring a run
 

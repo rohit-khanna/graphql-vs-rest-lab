@@ -1,0 +1,105 @@
+# The GraphQL schema. Read this file first: it shows everything a client can ask for.
+#
+# Field names use snake_case, the same as the database columns and the REST JSON.
+# GraphQL usually uses camelCase, but equal names keep the response size
+# comparison with REST fair, and need no renaming code.
+#
+# Timestamps and dates are plain strings to keep the lab simple.
+
+type Query {
+  "Devices ordered by id. limit is capped at 100."
+  devices(limit: Int = 50): [Device!]!
+  device(id: ID!): Device
+  model(id: ID!): DeviceModel
+}
+
+type Device {
+  id: ID!
+  customer_id: Int!
+  model_id: Int!
+  serial_number: String!
+  mac_address: String!
+  nickname: String!
+  status: String!
+  firmware_version: String!
+  ip_address: String!
+  signal_dbm: Int!
+  uptime_seconds: Int!
+  cpu_percent: Float!
+  memory_percent: Float!
+  temperature_c: Float!
+  connected_clients: Int!
+  download_mbps: Float!
+  upload_mbps: Float!
+  latency_ms: Float!
+  packet_loss_percent: Float!
+  channel: Int!
+  room: String!
+  last_seen_at: String!
+  last_reboot_at: String!
+  installed_at: String!
+  warranty_ends_on: String!
+
+  # Nested fields. Each one has its own resolver in resolvers.ts.
+  customer: Customer!
+  model: DeviceModel!
+  alerts: [Alert!]!
+}
+
+type Customer {
+  id: ID!
+  name: String!
+  email: String!
+  phone: String!
+  address: String!
+  city: String!
+  state: String!
+  postal_code: String!
+  plan: String!
+  created_at: String!
+}
+
+type DeviceModel {
+  id: ID!
+  name: String!
+  manufacturer: String!
+  category: String!
+  wifi_standard: String!
+  max_speed_mbps: Int!
+  ethernet_ports: Int!
+  bands: String!
+  antennas: Int!
+  weight_grams: Int!
+  power_watts: Float!
+  release_date: String!
+  end_of_life_date: String
+  image_url: String!
+  description: String!
+}
+
+type Alert {
+  id: ID!
+  device_id: Int!
+  technician_id: Int!
+  severity: String!
+  type: String!
+  message: String!
+  status: String!
+  created_at: String!
+  acknowledged_at: String
+  resolved_at: String
+
+  # Nested field with its own resolver.
+  technician: Technician!
+}
+
+type Technician {
+  id: ID!
+  name: String!
+  email: String!
+  phone: String!
+  region: String!
+  skill_level: String!
+  shift: String!
+  hired_on: String!
+}
