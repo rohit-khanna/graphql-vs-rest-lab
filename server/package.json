@@ -6,11 +6,13 @@
     "dev": "node --watch src/index.ts",
     "start": "node src/index.ts",
     "typecheck": "tsc",
+    "test": "vitest run",
     "db:reset": "docker compose -f ../docker-compose.yml exec -T postgres psql -U lab -d lab -q -v ON_ERROR_STOP=1 < ../db/schema.sql",
     "db:seed": "node ../db/seed.ts | docker compose -f ../docker-compose.yml exec -T postgres psql -U lab -d lab -q -v ON_ERROR_STOP=1",
     "db:check": "docker compose -f ../docker-compose.yml exec -T postgres psql -U lab -d lab < ../db/check.sql"
   },
   "dependencies": {
+    "dataloader": "^2.2.3",
     "fastify": "^5.12.10",
     "graphql": "^17.1.0",
     "graphql-yoga": "^6.2.1",
@@ -19,6 +21,7 @@
   "devDependencies": {
     "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
-    "typescript": "^7.1.2"
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   }
 }

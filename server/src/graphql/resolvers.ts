@@ -31,22 +31,36 @@ export const resolvers = {
   // The N+1 problem lives in the nested resolvers below.
   // GraphQL calls a nested resolver once for every parent object, and each
   // call only sees its own parent. So for 50 devices, Device.model runs 50
-  // times and sends 50 separate queries. It cannot know about the other 49.
+  // times. It cannot know about the other 49.
+  //
+  // Each resolver has two paths, chosen by the x-dataloader header:
+  //   off: call the data function directly, one SQL query per parent.
+  //   on:  call loader.load(id). DataLoader collects the IDs from all parents
+  //        and sends one SQL query for the whole batch.
 
   Device: {
     customer: (device: Device, _args: unknown, ctx: GraphQLContext) =>
-      getCustomer(ctx.db, device.customer_id),
+      ctx.useLoaders
+        ? ctx.loaders.customerById.load(device.customer_id)
+        : getCustomer(ctx.db, device.customer_id),
 
     model: (device: Device, _args: unknown, ctx: GraphQLContext) =>
-      getModel(ctx.db, device.model_id),
+      ctx.useLoaders
+        ? ctx.loaders.modelById.load(device.model_id)
+        : getModel(ctx.db, device.model_id),
 
     alerts: (device: Device, _args: unknown, ctx: GraphQLContext) =>
-      getAlertsByDevice(ctx.db, device.id),
+      ctx.useLoaders
+        ? ctx.loaders.alertsByDeviceId.load(device.id)
+        : getAlertsByDevice(ctx.db, device.id),
   },
 
   Alert: {
-    // Runs once per alert: 50 devices x 5 alerts = 250 queries.
+    // Off: runs once per alert, so 50 devices x 5 alerts = 250 queries.
+    // On: one query for at most 12 unique technician IDs.
     technician: (alert: Alert, _args: unknown, ctx: GraphQLContext) =>
-      getTechnician(ctx.db, alert.technician_id),
+      ctx.useLoaders
+        ? ctx.loaders.technicianById.load(alert.technician_id)
+        : getTechnician(ctx.db, alert.technician_id),
   },
 };

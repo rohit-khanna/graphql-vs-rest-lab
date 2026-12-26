@@ -8,3 +8,8 @@ export async function getCustomer(query: Query, id: number): Promise<Customer | 
   const rows = await query<Customer>(`SELECT ${CUSTOMER_COLUMNS} FROM customers WHERE id = $1`, [id]);
   return rows[0] ?? null;
 }
+
+// Batch version for DataLoader. See getModelsByIds in models.ts.
+export async function getCustomersByIds(query: Query, ids: readonly number[]): Promise<Customer[]> {
+  return query<Customer>(`SELECT ${CUSTOMER_COLUMNS} FROM customers WHERE id = ANY($1::int[])`, [ids]);
+}

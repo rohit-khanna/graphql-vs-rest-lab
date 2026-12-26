@@ -20,7 +20,7 @@ All data is invented.
 |---|---|
 | Database and seed data | Yes |
 | REST API | Yes |
-| GraphQL API | Yes, with DataLoader off only |
+| GraphQL API | Yes |
 | Web app | Not yet |
 
 ## Requirements
@@ -72,17 +72,29 @@ The schema is in `server/src/graphql/schema.graphql`.
 | Header | Meaning |
 |---|---|
 | `x-dataloader: off` | Nested fields send one SQL query per parent (shows the N+1 problem) |
-| `x-dataloader: on` | Default. Not ready yet: for now it returns an error |
+| `x-dataloader: on` | Default. Nested fields are batched with DataLoader, one SQL query per field |
 
 Try it:
 
 1. Run the query in GraphiQL.
 2. Open http://127.0.0.1:4000/api/runs/graphiql-1 to see 351 SQL queries.
 3. Change `x-run-id` in the Headers tab before the next run, or the counts add up.
+4. Set `x-dataloader` to `on` and run again. You should see 4 SQL queries.
 
-## Measuring a run
+## How DataLoader is used
 
-Send these optional headers with your requests:
+The loaders are in `server/src/graphql/loaders.ts`. The comments explain each step. A new set of loaders is created for every request.
+
+Run the loader tests (no database needed):
+
+```sh
+cd server
+npm test
+```
+
+## Measuring a run by hand
+
+The web app sets these headers for you. You only need them when you call the API yourself, with `curl -H` or in the GraphiQL Headers tab. All of them are optional.
 
 | Header | Meaning |
 |---|---|

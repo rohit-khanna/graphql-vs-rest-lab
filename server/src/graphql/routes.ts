@@ -11,7 +11,7 @@ type ServerContext = { req: FastifyRequest; reply: FastifyReply };
 const typeDefs = readFileSync(join(import.meta.dirname, "schema.graphql"), "utf8");
 
 // The query from the N+1 lab screen. GraphiQL opens with it ready to run.
-const N_PLUS_ONE_QUERY = `# Expect 351 SQL queries with x-dataloader: off.
+const N_PLUS_ONE_QUERY = `# Expect 351 SQL queries with x-dataloader: off, and 4 with x-dataloader: on.
 # Change x-run-id in the Headers tab for each run, then open
 # http://127.0.0.1:4000/api/runs/<your run id> to see the SQL.
 query NPlusOneLab {
