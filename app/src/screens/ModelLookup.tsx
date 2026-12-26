@@ -1,6 +1,6 @@
-import { graphqlRequestText, type Settings } from "../api.ts";
+import { graphqlRequestText } from "../api.ts";
 import type { Mode } from "../useRuns.ts";
-import { ComparisonView } from "../components/ComparisonView.tsx";
+import { ComparisonView, type ScreenProps } from "../components/ComparisonView.tsx";
 
 const MODEL_ID = 1;
 const LOOKUPS = 5;
@@ -41,11 +41,12 @@ const modes: Mode[] = [
   },
 ];
 
-export function ModelLookup({ settings }: { settings: Settings }) {
+export function ModelLookup(props: ScreenProps) {
   return (
     <ComparisonView
       title="Model lookup: caching"
       intro={`Fetches the same device model ${LOOKUPS} times, one after another.`}
+      hypothesis="REST should reach the server once, because the browser caches the GET response. GraphQL uses POST, which browsers do not cache, so it should reach the server every time."
       explanation={
         <>
           REST reaches the server once. The browser cache answers the other {LOOKUPS - 1} requests, so
@@ -61,7 +62,7 @@ export function ModelLookup({ settings }: { settings: Settings }) {
         </>
       }
       modes={modes}
-      settings={settings}
+      {...props}
     />
   );
 }

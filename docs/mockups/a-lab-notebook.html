@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab notebook direction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0F5F58}a:hover{color:#0A403B}
+.grid-paper{background-color:#F5F6F2;background-image:linear-gradient(#E4E7DF 1px,transparent 1px),linear-gradient(90deg,#E4E7DF 1px,transparent 1px);background-size:24px 24px}
+</style>
+</head>
+<body>
+<div class="grid-paper" style="font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #1B1F1D; min-height: 1240px; box-sizing: border-box">
+  <header style="background: #1B1F1D; color: #F5F6F2">
+    <div style="max-width: 1360px; margin: 0 auto; padding: 14px 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; justify-content: space-between">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7FD4C8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"></path><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"></path><path d="M7.5 15h9"></path></svg>
+        <span style="font-weight: 600; font-size: 17px">GraphQL vs REST Lab</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #A9B3AE">notebook</span>
+      </div>
+      <nav aria-label="Experiments" style="display: flex; flex-wrap: wrap; gap: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 13px">
+        <a href="#" style="color: #C9D1CC; text-decoration: none; padding: 8px 12px; border-radius: 4px">EXP-01 Device list</a>
+        <a href="#" style="color: #C9D1CC; text-decoration: none; padding: 8px 12px; border-radius: 4px">EXP-02 Device detail</a>
+        <a href="#" style="color: #C9D1CC; text-decoration: none; padding: 8px 12px; border-radius: 4px">EXP-03 Model lookup</a>
+        <a href="#" aria-current="page" style="color: #1B1F1D; background: #7FD4C8; text-decoration: none; padding: 8px 12px; border-radius: 4px; font-weight: 500">EXP-04 N+1 lab</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="max-width: 1360px; margin: 0 auto; padding: 40px 40px 56px; display: flex; flex-direction: column; gap: 28px">
+    <section style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between">
+      <div style="flex: 1 1 560px; min-width: 0">
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #0F5F58; letter-spacing: 0.04em">EXPERIMENT 04 · N+1 LAB</div>
+        <h1 style="margin: 8px 0 0; font-size: 40px; line-height: 1.15; font-weight: 600">Does DataLoader fix the N+1 problem?</h1>
+        <p style="margin: 12px 0 0; font-size: 17px; line-height: 1.55; color: #3D4541; max-width: 720px"><strong style="font-weight: 600">Hypothesis.</strong> Loading 50 devices with their model, 5 alerts and each alert's technician sends one SQL query per nested field. DataLoader should batch them into one query per field.</p>
+      </div>
+      <div style="display: flex; gap: 12px">
+        <button type="button" style="font: inherit; font-size: 15px; padding: 12px 18px; min-height: 44px; border: 1px solid #1B1F1D; background: transparent; color: #1B1F1D; border-radius: 6px; cursor: pointer">Reset trials</button>
+        <button type="button" style="font: inherit; font-size: 15px; font-weight: 600; padding: 12px 22px; min-height: 44px; border: 0; background: #0F5F58; color: #FFFFFF; border-radius: 6px; cursor: pointer">Run all 3 trials</button>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 24px">
+      <div style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; border: 1px solid #CDD3CA; border-radius: 8px; padding: 24px">
+        <h2 style="margin: 0; font-size: 13px; font-family: 'IBM Plex Mono', monospace; font-weight: 500; letter-spacing: 0.06em; color: #56605B">CONDITIONS</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px">
+          <button type="button" style="font: inherit; font-size: 13px; padding: 8px 12px; min-height: 36px; border: 1px solid #CDD3CA; background: #FFFFFF; border-radius: 999px; color: #1B1F1D">Localhost</button>
+          <button type="button" style="font: inherit; font-size: 13px; padding: 8px 12px; min-height: 36px; border: 1px solid #CDD3CA; background: #FFFFFF; border-radius: 999px; color: #1B1F1D">Slow database</button>
+          <button type="button" style="font: inherit; font-size: 13px; padding: 8px 12px; min-height: 36px; border: 1px solid #CDD3CA; background: #FFFFFF; border-radius: 999px; color: #1B1F1D">Mobile network</button>
+          <button type="button" aria-pressed="true" style="font: inherit; font-size: 13px; padding: 8px 12px; min-height: 36px; border: 1px solid #0F5F58; background: #E3F3F0; border-radius: 999px; color: #0A403B; font-weight: 500">Both slow</button>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 20px">
+          <div>
+            <label for="nb-net" style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 500"><span>Network</span><span style="font-family: 'IBM Plex Mono', monospace">150 ms</span></label>
+            <input id="nb-net" type="range" min="0" max="200" step="10" value="150" style="width: 100%; accent-color: #0F5F58; margin-top: 8px">
+            <div style="font-size: 12px; color: #56605B">Added once per HTTP request</div>
+          </div>
+          <div>
+            <label for="nb-db" style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 500"><span>Database</span><span style="font-family: 'IBM Plex Mono', monospace">20 ms</span></label>
+            <input id="nb-db" type="range" min="0" max="50" step="5" value="20" style="width: 100%; accent-color: #0F5F58; margin-top: 8px">
+            <div style="font-size: 12px; color: #56605B">Added once per SQL query</div>
+          </div>
+        </div>
+      </div>
+      <div style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; border: 1px solid #CDD3CA; border-radius: 8px; padding: 24px">
+        <h2 style="margin: 0; font-size: 13px; font-family: 'IBM Plex Mono', monospace; font-weight: 500; letter-spacing: 0.06em; color: #56605B">PROTOCOL</h2>
+        <ol style="margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.45">
+          <li style="display: flex; gap: 12px"><span style="font-family: 'IBM Plex Mono', monospace; color: #0F5F58; font-weight: 500">01</span><span>GraphQL with <code style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; background: #EEF1EC; padding: 1px 5px; border-radius: 3px">x-dataloader: off</code>. Expect 1 + 50 + 50 + 250 queries.</span></li>
+          <li style="display: flex; gap: 12px"><span style="font-family: 'IBM Plex Mono', monospace; color: #0F5F58; font-weight: 500">02</span><span>GraphQL with DataLoader on. Expect 4 queries.</span></li>
+          <li style="display: flex; gap: 12px"><span style="font-family: 'IBM Plex Mono', monospace; color: #0F5F58; font-weight: 500">03</span><span>REST <code style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; background: #EEF1EC; padding: 1px 5px; border-radius: 3px">/api/device-dashboard</code>. Expect 1 query.</span></li>
+          <li style="display: flex; gap: 12px"><span style="font-family: 'IBM Plex Mono', monospace; color: #0F5F58; font-weight: 500">04</span><span>Compare the SQL log and write down what you see.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section style="background: #FFFFFF; border: 1px solid #CDD3CA; border-radius: 8px; padding: 24px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px">
+        <h2 style="margin: 0; font-size: 13px; font-family: 'IBM Plex Mono', monospace; font-weight: 500; letter-spacing: 0.06em; color: #56605B">TRIALS</h2>
+        <span style="font-size: 12px; color: #56605B">Times are example values</span>
+      </div>
+      <div style="overflow-x: auto; margin-top: 12px">
+        <table style="width: 100%; border-collapse: collapse; font-size: 15px; min-width: 720px">
+          <thead>
+            <tr style="text-align: left; color: #56605B; font-size: 13px">
+              <th scope="col" style="padding: 10px 12px; border-bottom: 1px solid #CDD3CA; font-weight: 500">Trial</th>
+              <th scope="col" style="padding: 10px 12px; border-bottom: 1px solid #CDD3CA; font-weight: 500; text-align: right">HTTP</th>
+              <th scope="col" style="padding: 10px 12px; border-bottom: 1px solid #CDD3CA; font-weight: 500; text-align: right">SQL</th>
+              <th scope="col" style="padding: 10px 12px; border-bottom: 1px solid #CDD3CA; font-weight: 500; width: 40%">SQL queries, to scale</th>
+              <th scope="col" style="padding: 10px 12px; border-bottom: 1px solid #CDD3CA; font-weight: 500; text-align: right">Time</th>
+            </tr>
+          </thead>
+          <tbody style="font-family: 'IBM Plex Mono', monospace">
+            <tr>
+              <th scope="row" style="padding: 14px 12px; border-bottom: 1px solid #E4E7DF; text-align: left; font-family: 'IBM Plex Sans', sans-serif; font-weight: 500">01 · DataLoader off</th>
+              <td style="padding: 14px 12px; border-bottom: 1px solid #E4E7DF; text-align: right">1</td>
+              <td style="padding: 14px 12px; border-bottom: 1px solid #E4E7DF; text-align: right; font-weight: 500; color: #B03A0B">351</td>
+              <td style="padding: 14px 12px; border-bottom: 1px solid #E4E7DF"><div style="height: 12px; width: 100%; background: #C2410C; border-radius: 2px"></div></td>
+              <td style="padding: 14px 12px; border-bottom: 1px solid #E4E7DF; text-align: right">[TIME]</td>
+            </tr>
+            <tr>
+              <th scope="row" style="padding: 14px 12px; border-bottom: 1px solid #E4E7DF; text-align: left; font-family: 'IBM Plex Sans', sans-serif; font-weight: 500">02 · DataLoader on</th>
+              <td style="padding: 14px 12px; border-bottom: 1px solid #E4E7DF; text-align: right">1</td>
+              <td style="padding: 14px 12px; border-bottom: 1px solid #E4E7DF; text-align: right; font-weight: 500; color: #0F5F58">4</td>
+              <td style="padding: 14px 12px; border-bottom: 1px solid #E4E7DF"><div style="height: 12px; width: 1.2%; min-width: 4px; background: #0F5F58; border-radius: 2px"></div></td>
+              <td style="padding: 14px 12px; border-bottom: 1px solid #E4E7DF; text-align: right">[TIME]</td>
+            </tr>
+            <tr>
+              <th scope="row" style="padding: 14px 12px; text-align: left; font-family: 'IBM Plex Sans', sans-serif; font-weight: 500">03 · REST dashboard</th>
+              <td style="padding: 14px 12px; text-align: right">1</td>
+              <td style="padding: 14px 12px; text-align: right; font-weight: 500; color: #0F5F58">1</td>
+              <td style="padding: 14px 12px"><div style="height: 12px; width: 4px; background: #0F5F58; border-radius: 2px"></div></td>
+              <td style="padding: 14px 12px; text-align: right">[TIME]</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 24px">
+      <div style="flex: 3 1 560px; min-width: 0; background: #1B1F1D; color: #E6EAE7; border-radius: 8px; padding: 24px">
+        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px">
+          <h2 style="margin: 0; font-size: 13px; font-family: 'IBM Plex Mono', monospace; font-weight: 500; letter-spacing: 0.06em; color: #A9B3AE">OBSERVATIONS · SQL LOG, TRIAL 01</h2>
+          <span style="font-size: 12px; font-family: 'IBM Plex Mono', monospace; color: #A9B3AE">identical statements grouped</span>
+        </div>
+        <ul style="list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; line-height: 1.4">
+          <li style="display: flex; gap: 16px"><span style="color: #F4A77C; min-width: 52px; text-align: right">x1</span><span>SELECT ... FROM devices ORDER BY id LIMIT $1</span></li>
+          <li style="display: flex; gap: 16px"><span style="color: #F4A77C; min-width: 52px; text-align: right">x50</span><span>SELECT ... FROM device_models WHERE id = $1</span></li>
+          <li style="display: flex; gap: 16px"><span style="color: #F4A77C; min-width: 52px; text-align: right">x50</span><span>SELECT ... FROM alerts WHERE device_id = $1</span></li>
+          <li style="display: flex; gap: 16px"><span style="color: #F4A77C; min-width: 52px; text-align: right">x250</span><span>SELECT ... FROM technicians WHERE id = $1</span></li>
+        </ul>
+      </div>
+      <div style="flex: 2 1 380px; min-width: 0; background: #FFFDF4; border: 1px solid #E2DCC2; border-radius: 8px; padding: 24px">
+        <h2 style="margin: 0; font-size: 13px; font-family: 'IBM Plex Mono', monospace; font-weight: 500; letter-spacing: 0.06em; color: #6B6340">CONCLUSION</h2>
+        <p style="margin: 14px 0 0; font-size: 15px; line-height: 1.55">DataLoader turns 351 queries into 4. The 250 technician lookups become one query with at most 12 unique IDs.</p>
+        <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">REST wins on query count, but its endpoint serves only this one screen.</p>
+        <label style="display: flex; align-items: center; gap: 10px; margin-top: 18px; font-size: 14px; min-height: 44px"><input type="checkbox" checked style="width: 18px; height: 18px; accent-color: #0F5F58">Hypothesis confirmed</label>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

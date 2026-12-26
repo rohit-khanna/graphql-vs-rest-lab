@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI playground direction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E1014}
+a{color:#9DB4FF}a:hover{color:#C3D1FF}
+.mono{font-family:'JetBrains Mono',monospace}
+.label{font-size:12px;font-weight:600;color:#9AA1B2;letter-spacing:0.05em}
+.card{background:#161920;border:1px solid #262B36;border-radius:12px}
+.chip{font:inherit;font-size:13px;padding:8px 12px;min-height:36px;border:1px solid #2E3442;background:#161920;color:#D6DAE3;border-radius:999px;cursor:pointer}
+</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #E8EBF2; min-height: 100vh; display: flex; flex-direction: column">
+  <header style="border-bottom: 1px solid #262B36; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9DB4FF" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"></circle><circle cx="18" cy="6" r="2.5"></circle><circle cx="12" cy="18" r="2.5"></circle><path d="M8 7.5l3 8M16 7.5l-3 8M8.5 6h7"></path></svg>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px">API Playground</span>
+      <span style="font-size: 13px; color: #9AA1B2">GraphQL vs REST Lab</span>
+    </div>
+    <nav aria-label="Scenarios" style="display: flex; flex-wrap: wrap; gap: 4px; font-size: 14px">
+      <a href="#" style="color: #B8BFCE; text-decoration: none; padding: 10px 12px; border-radius: 8px">Device list</a>
+      <a href="#" style="color: #B8BFCE; text-decoration: none; padding: 10px 12px; border-radius: 8px">Device detail</a>
+      <a href="#" style="color: #B8BFCE; text-decoration: none; padding: 10px 12px; border-radius: 8px">Model lookup</a>
+      <a href="#" aria-current="page" style="color: #0E1014; background: #9DB4FF; text-decoration: none; padding: 10px 12px; border-radius: 8px; font-weight: 600">N+1 lab</a>
+    </nav>
+  </header>
+
+  <div style="display: flex; flex-wrap: wrap; flex: 1">
+    <aside aria-label="Settings" style="flex: 1 1 260px; max-width: 300px; border-right: 1px solid #262B36; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+      <div>
+        <div class="label">PRESET</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px">
+          <button type="button" class="chip">Localhost</button>
+          <button type="button" class="chip">Slow database</button>
+          <button type="button" class="chip">Mobile network</button>
+          <button type="button" class="chip" aria-pressed="true" style="border-color: #9DB4FF; color: #0E1014; background: #9DB4FF; font-weight: 600">Both slow</button>
+        </div>
+      </div>
+      <div>
+        <label for="pg-net" style="display: flex; justify-content: space-between; font-size: 14px"><span>Network latency</span><span class="mono">150 ms</span></label>
+        <input id="pg-net" type="range" min="0" max="200" step="10" value="150" style="width: 100%; accent-color: #9DB4FF; margin-top: 8px">
+        <div style="font-size: 12px; color: #9AA1B2">Once per HTTP request</div>
+      </div>
+      <div>
+        <label for="pg-db" style="display: flex; justify-content: space-between; font-size: 14px"><span>DB latency</span><span class="mono">20 ms</span></label>
+        <input id="pg-db" type="range" min="0" max="50" step="5" value="20" style="width: 100%; accent-color: #9DB4FF; margin-top: 8px">
+        <div style="font-size: 12px; color: #9AA1B2">Once per SQL query</div>
+      </div>
+      <div>
+        <label for="pg-limit" style="display: flex; justify-content: space-between; font-size: 14px"><span>Devices</span><span class="mono">50</span></label>
+        <input id="pg-limit" type="range" min="1" max="100" value="50" style="width: 100%; accent-color: #9DB4FF; margin-top: 8px">
+      </div>
+      <div style="border-top: 1px solid #262B36; padding-top: 18px">
+        <div class="label">COMPARE</div>
+        <label style="display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px"><input type="checkbox" checked style="width: 18px; height: 18px; accent-color: #9DB4FF">GraphQL, DataLoader off</label>
+        <label style="display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px"><input type="checkbox" checked style="width: 18px; height: 18px; accent-color: #9DB4FF">GraphQL, DataLoader on</label>
+        <label style="display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px"><input type="checkbox" checked style="width: 18px; height: 18px; accent-color: #9DB4FF">REST dashboard</label>
+      </div>
+    </aside>
+
+    <main style="flex: 999 1 640px; min-width: 0; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+      <section class="card" style="padding: 16px">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px">
+          <label for="pg-query" class="label">QUERY</label>
+          <span class="mono" style="font-size: 12px; color: #9AA1B2">POST /graphql</span>
+        </div>
+        <textarea id="pg-query" rows="7" class="mono" style="width: 100%; box-sizing: border-box; margin-top: 10px; background: #0E1014; color: #D6DAE3; border: 1px solid #262B36; border-radius: 8px; padding: 12px; font-size: 13px; line-height: 1.55; resize: vertical">query NPlusOneLab {
+  devices(limit: 50) {
+    id nickname
+    model { name }
+    alerts { severity technician { name } }
+  }
+}</textarea>
+        <div style="display: flex; justify-content: flex-end; align-items: center; gap: 12px; margin-top: 12px">
+          <span style="font-size: 13px; color: #9AA1B2">Runs all 3 modes side by side</span>
+          <button type="button" style="font: inherit; font-size: 15px; font-weight: 600; padding: 12px 22px; min-height: 44px; border: 0; background: #9DB4FF; color: #0E1014; border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 8px">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#0E1014" aria-hidden="true"><path d="M7 4l13 8-13 8z"></path></svg>Run compare
+          </button>
+        </div>
+      </section>
+
+      <section aria-label="Results" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+        <article class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; justify-content: space-between; align-items: center">
+            <h2 style="margin: 0; font-size: 15px; font-weight: 600">DataLoader off</h2>
+            <span style="font-size: 12px; padding: 4px 8px; border-radius: 6px; background: #3A1F14; color: #FFB48A">N+1</span>
+          </div>
+          <div><div class="mono" style="font-size: 44px; font-weight: 500; color: #FFB48A; line-height: 1">351</div><div style="font-size: 13px; color: #9AA1B2; margin-top: 4px">SQL queries · 1 HTTP request · [TIME]</div></div>
+          <div class="mono" style="background: #0E1014; border-radius: 8px; padding: 12px; font-size: 12px; line-height: 1.7; color: #C4C9D4">
+            <div><span style="color: #FFB48A">x250</span> technicians WHERE id = $1</div>
+            <div><span style="color: #FFB48A">x50</span> device_models WHERE id = $1</div>
+            <div><span style="color: #FFB48A">x50</span> alerts WHERE device_id = $1</div>
+            <div><span style="color: #FFB48A">x1</span> devices LIMIT $1</div>
+          </div>
+        </article>
+        <article class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 14px; border-color: #4A5C9E">
+          <div style="display: flex; justify-content: space-between; align-items: center">
+            <h2 style="margin: 0; font-size: 15px; font-weight: 600">DataLoader on</h2>
+            <span style="font-size: 12px; padding: 4px 8px; border-radius: 6px; background: #1E2747; color: #C3D1FF">Batched</span>
+          </div>
+          <div><div class="mono" style="font-size: 44px; font-weight: 500; color: #C3D1FF; line-height: 1">4</div><div style="font-size: 13px; color: #9AA1B2; margin-top: 4px">SQL queries · 1 HTTP request · [TIME]</div></div>
+          <div class="mono" style="background: #0E1014; border-radius: 8px; padding: 12px; font-size: 12px; line-height: 1.7; color: #C4C9D4">
+            <div><span style="color: #C3D1FF">x1</span> devices LIMIT $1</div>
+            <div><span style="color: #C3D1FF">x1</span> device_models = ANY($1)</div>
+            <div><span style="color: #C3D1FF">x1</span> alerts = ANY($1)</div>
+            <div><span style="color: #C3D1FF">x1</span> technicians = ANY($1)</div>
+          </div>
+        </article>
+        <article class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; justify-content: space-between; align-items: center">
+            <h2 style="margin: 0; font-size: 15px; font-weight: 600">REST dashboard</h2>
+            <span style="font-size: 12px; padding: 4px 8px; border-radius: 6px; background: #17302A; color: #8FE3C8">One endpoint</span>
+          </div>
+          <div><div class="mono" style="font-size: 44px; font-weight: 500; color: #8FE3C8; line-height: 1">1</div><div style="font-size: 13px; color: #9AA1B2; margin-top: 4px">SQL query · 1 HTTP request · [TIME]</div></div>
+          <div class="mono" style="background: #0E1014; border-radius: 8px; padding: 12px; font-size: 12px; line-height: 1.7; color: #C4C9D4">
+            <div><span style="color: #8FE3C8">x1</span> devices JOIN device_models</div>
+            <div style="padding-left: 26px">+ jsonb_agg(alerts JOIN technicians)</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="card" style="padding: 18px; display: flex; gap: 14px; align-items: flex-start">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9DB4FF" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg>
+        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #D6DAE3"><strong style="color: #E8EBF2">What happened.</strong> Without DataLoader each nested field sends its own query: 1 + 50 + 50 + 250 = 351. DataLoader collects the IDs in one tick and sends one query per field. The REST endpoint wins on query count, but it serves only this screen.</p>
+      </section>
+    </main>
+  </div>
+</div>
+</body>
+</html>

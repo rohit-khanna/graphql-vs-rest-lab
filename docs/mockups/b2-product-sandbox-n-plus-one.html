@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product sandbox direction, N+1 lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3B4FD9}a:hover{color:#2A3AA8}
+.mono{font-family:'JetBrains Mono',monospace}
+.label{margin:0;font-size:12px;font-weight:600;color:#5A6178;letter-spacing:0.05em}
+.panel{background:#FFFFFF;border:1px solid #DDE0EA;border-radius:12px}
+.nav-item{display:block;padding:10px 12px;border-radius:8px;text-decoration:none;color:#151A2D}
+.nav-sub{font-size:12px;color:#5A6178}
+.mode{font:inherit;font-size:14px;padding:10px 14px;min-height:40px;border:0;background:transparent;border-radius:7px;color:#3A4160;cursor:pointer}
+.mode[aria-pressed="true"]{font-weight:600;background:#FFFFFF;color:#151A2D;box-shadow:0 1px 2px rgba(21,26,45,0.12)}
+.stat{background:#F3F4F8;border-radius:8px;padding:12px}
+.stat-k{font-size:12px;color:#4A5170}
+.row{display:flex;align-items:center;gap:12px}
+.row-label{flex:0 0 200px;color:#3A4160}
+.row-count{flex:0 0 48px;text-align:right;font-weight:500}
+.track{flex:1;height:14px;background:#F0F1F6;border-radius:3px;overflow:hidden}
+.log li{background:#F7F8FB;border-radius:6px;padding:8px 10px;display:flex;gap:10px}
+.log b{font-weight:500;color:#B03A0B;min-width:38px;text-align:right}
+</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #151A2D; background: #F3F4F8; min-height: 100vh; display: flex; flex-direction: column">
+  <header style="background: #FFFFFF; border-bottom: 1px solid #DDE0EA; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <div style="width: 28px; height: 28px; border-radius: 7px; background: #3B4FD9; display: flex; align-items: center; justify-content: center">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h6"></path></svg>
+      </div>
+      <span style="font-weight: 600; font-size: 16px">API Sandbox</span>
+      <span style="font-size: 13px; color: #5A6178">/ GraphQL vs REST Lab</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px">
+      <span style="font-size: 13px; color: #5A6178; display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #1F9D55"></span>Server 127.0.0.1:4000</span>
+      <a href="#" style="font-size: 14px; padding: 10px 14px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; border: 1px solid #DDE0EA; border-radius: 8px; text-decoration: none; color: #151A2D">How it works</a>
+    </div>
+  </header>
+
+  <div style="display: flex; flex-wrap: wrap; flex: 1">
+    <nav aria-label="Scenarios" style="flex: 1 1 220px; max-width: 260px; background: #FFFFFF; border-right: 1px solid #DDE0EA; padding: 20px 12px; box-sizing: border-box">
+      <div class="label" style="padding: 0 12px 8px">SCENARIOS</div>
+      <a href="#" class="nav-item"><div style="font-size: 14px; font-weight: 500">Device list</div><div class="nav-sub">Over-fetching</div></a>
+      <a href="#" class="nav-item"><div style="font-size: 14px; font-weight: 500">Device detail</div><div class="nav-sub">Round trips</div></a>
+      <a href="#" class="nav-item"><div style="font-size: 14px; font-weight: 500">Model lookup</div><div class="nav-sub">Caching</div></a>
+      <a href="#" class="nav-item" aria-current="page" style="background: #ECEEFD"><div style="font-size: 14px; font-weight: 600; color: #2A3AA8">N+1 lab</div><div class="nav-sub" style="color: #4A5170">Batching</div></a>
+    </nav>
+
+    <main style="flex: 999 1 560px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+        <div>
+          <h1 style="margin: 0; font-size: 24px; font-weight: 600">N+1 lab: batching</h1>
+          <p style="margin: 4px 0 0; font-size: 14px; color: #4A5170">50 devices, each with its model, 5 alerts and each alert's technician.</p>
+        </div>
+        <div role="group" aria-label="Mode" style="display: flex; flex-wrap: wrap; background: #E4E6EF; border-radius: 10px; padding: 4px">
+          <button type="button" class="mode" aria-pressed="true">DataLoader off</button>
+          <button type="button" class="mode" aria-pressed="false">DataLoader on</button>
+          <button type="button" class="mode" aria-pressed="false">REST dashboard</button>
+        </div>
+      </div>
+
+
+      <section class="panel" style="overflow: hidden">
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid #DDE0EA; gap: 12px; flex-wrap: wrap">
+          <div class="mono" style="display: flex; align-items: center; gap: 10px; font-size: 13px">
+            <span style="background: #E6F4EC; color: #146C3B; padding: 3px 8px; border-radius: 5px; font-weight: 500">POST</span><span>/graphql</span>
+            <span style="color: #5A6178">x-dataloader: off</span>
+          </div>
+          <button type="button" style="font: inherit; font-size: 14px; font-weight: 600; padding: 10px 18px; min-height: 40px; border: 0; background: #3B4FD9; color: #FFFFFF; border-radius: 8px; display: flex; align-items: center; gap: 8px; cursor: pointer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M7 4l13 8-13 8z"></path></svg>Run
+          </button>
+        </div>
+        <pre class="mono" style="margin: 0; padding: 16px 20px; font-size: 13px; line-height: 1.6; color: #2A3150; background: #FAFBFD; overflow-x: auto">{
+  devices(limit: 50) {
+    id
+    nickname
+    model { id name }
+    alerts {
+      id
+      severity
+      technician { id name }
+    }
+  }
+}</pre>
+      </section>
+
+      <section class="panel" style="padding: 20px">
+        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; align-items: baseline">
+          <h2 style="margin: 0; font-size: 15px; font-weight: 600">SQL queries by field</h2>
+          <span style="font-size: 12px; color: #5A6178">Bars to scale, out of 351</span>
+        </div>
+        <div class="mono" style="margin-top: 16px; display: flex; flex-direction: column; gap: 10px; font-size: 12px">
+          <div style="font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: #5A6178">DataLoader off: 351 queries</div>
+          <div class="row"><span class="row-label">devices</span><span class="row-count">1</span><div class="track"><div style="height: 100%; width: 0.3%; min-width: 3px; background: #E07A2E"></div></div></div>
+          <div class="row"><span class="row-label">model</span><span class="row-count">50</span><div class="track"><div style="height: 100%; width: 14.2%; background: #E07A2E"></div></div></div>
+          <div class="row"><span class="row-label">alerts</span><span class="row-count">50</span><div class="track"><div style="height: 100%; width: 14.2%; background: #E07A2E"></div></div></div>
+          <div class="row"><span class="row-label">alerts.technician</span><span class="row-count">250</span><div class="track"><div style="height: 100%; width: 71.2%; background: #E07A2E"></div></div></div>
+          <div style="font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: #5A6178; margin-top: 8px">Compare with</div>
+          <div class="row"><span class="row-label">DataLoader on</span><span class="row-count">4</span><div class="track"><div style="height: 100%; width: 1.1%; min-width: 3px; background: #3B4FD9"></div></div></div>
+          <div class="row"><span class="row-label">REST dashboard</span><span class="row-count">1</span><div class="track"><div style="height: 100%; width: 0.3%; min-width: 3px; background: #3B4FD9"></div></div></div>
+        </div>
+      </section>
+
+    </main>
+
+    <aside aria-label="Inspector" style="flex: 1 1 300px; max-width: 340px; background: #FFFFFF; border-left: 1px solid #DDE0EA; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+      <section>
+        <h2 class="label">ENVIRONMENT</h2>
+        <label for="sb-preset" style="display: block; font-size: 13px; margin-top: 12px; color: #3A4160">Preset</label>
+        <select id="sb-preset" style="font: inherit; font-size: 14px; width: 100%; margin-top: 4px; padding: 10px; min-height: 44px; border: 1px solid #DDE0EA; border-radius: 8px; background: #FFFFFF"><option>Slow database</option><option>Localhost</option><option>Mobile network</option><option>Both slow</option></select>
+        <label for="sb-net" style="display: flex; justify-content: space-between; font-size: 13px; margin-top: 14px"><span>Network</span><span class="mono">0 ms</span></label>
+        <input id="sb-net" type="range" min="0" max="200" value="0" style="width: 100%; accent-color: #3B4FD9">
+        <label for="sb-db" style="display: flex; justify-content: space-between; font-size: 13px; margin-top: 8px"><span>Database</span><span class="mono">20 ms</span></label>
+        <input id="sb-db" type="range" min="0" max="50" value="20" style="width: 100%; accent-color: #3B4FD9">
+      </section>
+      <section>
+        <h2 class="label">LAST RUN · DATALOADER OFF</h2>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px">
+          <div class="stat"><div class="stat-k">HTTP requests</div><div style="font-size: 24px; font-weight: 600">1</div></div>
+          <div class="stat"><div class="stat-k">SQL queries</div><div style="font-size: 24px; font-weight: 600; color: #B03A0B">351</div></div>
+          <div class="stat"><div class="stat-k">Time</div><div style="font-size: 18px; font-weight: 600">[TIME]</div></div>
+          <div class="stat"><div class="stat-k">Transferred</div><div style="font-size: 18px; font-weight: 600">[SIZE]</div></div>
+        </div>
+      </section>
+      <section>
+        <h2 class="label">SQL LOG · GROUPED</h2>
+        <ol class="log mono" style="margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 12px; line-height: 1.45; color: #2A3150">
+          <li><b>x1</b><span>SELECT ... FROM devices ORDER BY id LIMIT $1</span></li>
+          <li><b>x50</b><span>SELECT ... FROM device_models WHERE id = $1</span></li>
+          <li><b>x50</b><span>SELECT ... FROM alerts WHERE device_id = $1</span></li>
+          <li><b>x250</b><span>SELECT ... FROM technicians WHERE id = $1</span></li>
+        </ol>
+      </section>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

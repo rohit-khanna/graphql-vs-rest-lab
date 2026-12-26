@@ -1,6 +1,6 @@
-import { graphqlRequestText, type Client, type Settings } from "../api.ts";
+import { graphqlRequestText, type Client } from "../api.ts";
 import type { Mode } from "../useRuns.ts";
-import { ComparisonView } from "../components/ComparisonView.tsx";
+import { ComparisonView, type ScreenProps } from "../components/ComparisonView.tsx";
 
 const DEVICE_ID = 1;
 
@@ -75,11 +75,12 @@ const modes: Mode[] = [
   },
 ];
 
-export function DeviceDetail({ settings }: { settings: Settings }) {
+export function DeviceDetail(props: ScreenProps) {
   return (
     <ComparisonView
       title="Device detail: round trips"
       intro="One device with its customer, model, alerts, and each alert's technician."
+      hypothesis="REST needs up to 9 requests in 3 steps. GraphQL should need only 1, so its lead should grow as network latency goes up."
       explanation={
         <>
           REST needs up to 9 requests in 3 steps, and each step waits for the one before it. GraphQL sends 1
@@ -88,7 +89,7 @@ export function DeviceDetail({ settings }: { settings: Settings }) {
         </>
       }
       modes={modes}
-      settings={settings}
+      {...props}
     />
   );
 }

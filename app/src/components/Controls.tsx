@@ -1,5 +1,6 @@
-import { Box, Paper, Slider, ToggleButton, ToggleButtonGroup, Typography } from "@mui/material";
+import { Box, MenuItem, Slider, TextField, Typography } from "@mui/material";
 import type { Settings } from "../api.ts";
+import { InspectorHeading } from "./ComparisonView.tsx";
 
 type Props = {
   settings: Settings;
@@ -14,6 +15,8 @@ const presets: { id: string; label: string; settings: Settings }[] = [
   { id: "both", label: "Both slow", settings: { networkLatencyMs: 150, dbLatencyMs: 20 } },
 ];
 
+const CUSTOM = "custom";
+
 // Localhost is so fast that every API style looks free. These sliders add
 // waiting time on the server, so the cost of extra requests and queries shows up.
 export function Controls({ settings, onChange }: Props) {
@@ -25,29 +28,29 @@ export function Controls({ settings, onChange }: Props) {
   );
 
   return (
-    <Paper variant="outlined" sx={{ p: 2.5 }}>
-      <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 2, flexWrap: "wrap" }}>
-        <Typography variant="subtitle2" component="h2">
-          Simulated latency
-        </Typography>
-        <ToggleButtonGroup
-          size="small"
-          exclusive
-          value={activePreset?.id ?? null}
-          onChange={(_event, id: string | null) => {
-            const preset = presets.find((p) => p.id === id);
-            if (preset) onChange(preset.settings);
-          }}
-          aria-label="Latency presets"
-        >
-          {presets.map((preset) => (
-            <ToggleButton key={preset.id} value={preset.id} sx={{ py: 0.25, whiteSpace: "nowrap" }}>
-              {preset.label}
-            </ToggleButton>
-          ))}
-        </ToggleButtonGroup>
-      </Box>
-      <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, columnGap: 6, rowGap: 1, mt: 1.5 }}>
+    <Box>
+      <InspectorHeading>Environment</InspectorHeading>
+      <TextField
+        select
+        fullWidth
+        size="small"
+        label="Preset"
+        value={activePreset?.id ?? CUSTOM}
+        onChange={(event) => {
+          const preset = presets.find((p) => p.id === event.target.value);
+          if (preset) onChange(preset.settings);
+        }}
+      >
+        {presets.map((preset) => (
+          <MenuItem key={preset.id} value={preset.id}>
+            {preset.label}
+          </MenuItem>
+        ))}
+        <MenuItem value={CUSTOM} disabled>
+          Custom
+        </MenuItem>
+      </TextField>
+      <Box sx={{ display: "grid", gap: 1, mt: 2 }}>
         <LatencySlider
           label="Network"
           help="Added once per HTTP request"
@@ -65,7 +68,7 @@ export function Controls({ settings, onChange }: Props) {
           onChange={(dbLatencyMs) => onChange({ ...settings, dbLatencyMs })}
         />
       </Box>
-    </Paper>
+    </Box>
   );
 }
 

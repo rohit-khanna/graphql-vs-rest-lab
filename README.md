@@ -14,6 +14,16 @@ Use this lab when you need to choose between REST and GraphQL for an API, or to 
 
 All data is invented.
 
+## Screenshots
+
+| Device list | Device detail |
+|---|---|
+| ![Device list: over-fetching](docs/screenshots/device-list.png) | ![Device detail: round trips](docs/screenshots/device-detail.png) |
+
+| Model lookup | N+1 lab |
+|---|---|
+| ![Model lookup: caching](docs/screenshots/model-lookup.png) | ![N+1 lab: 351 SQL queries without DataLoader, 4 with it](docs/screenshots/n-plus-one.png) |
+
 ## Status
 
 | Part | Ready |
@@ -112,16 +122,9 @@ Try it:
 3. Change `x-run-id` in the Headers tab before the next run, or the counts add up.
 4. Set `x-dataloader` to `on` and run again. You should see 4 SQL queries.
 
-## How DataLoader is used
+## How it works
 
-The loaders are in `server/src/graphql/loaders.ts`. The comments explain each step. A new set of loaders is created for every request.
-
-Run the loader tests (no database needed):
-
-```sh
-cd server
-npm test
-```
+See [docs/how-it-works.md](docs/how-it-works.md) for diagrams of how SQL is captured, how DataLoader batches queries, why REST needs more round trips, how REST caching works, and where latency is added. It also shows how to run the loader tests.
 
 ## Measuring a run by hand
 

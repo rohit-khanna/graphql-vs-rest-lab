@@ -17,7 +17,7 @@ function displaySql(sql: string): string {
 }
 
 // Identical statements are grouped, so 250 lookups show as one line with x250.
-function groupSql(entries: SqlEntry[]): SqlGroup[] {
+export function groupSql(entries: SqlEntry[]): SqlGroup[] {
   const groups = new Map<string, SqlGroup>();
   for (const entry of entries) {
     const sql = displaySql(entry.sql);

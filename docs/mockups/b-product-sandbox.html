@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product sandbox direction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3B4FD9}a:hover{color:#2A3AA8}
+</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #151A2D; background: #F3F4F8; min-height: 1000px; box-sizing: border-box; display: flex; flex-direction: column">
+  <header style="background: #FFFFFF; border-bottom: 1px solid #DDE0EA; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <div style="width: 28px; height: 28px; border-radius: 7px; background: #3B4FD9; display: flex; align-items: center; justify-content: center">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h6"></path></svg>
+      </div>
+      <span style="font-weight: 600; font-size: 16px">API Sandbox</span>
+      <span style="font-size: 13px; color: #5A6178">/ GraphQL vs REST Lab</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px">
+      <span style="font-size: 13px; color: #5A6178; display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #1F9D55"></span>Server 127.0.0.1:4000</span>
+      <a href="#" style="font-size: 14px; padding: 10px 14px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; border: 1px solid #DDE0EA; border-radius: 8px; text-decoration: none; color: #151A2D">How it works</a>
+    </div>
+  </header>
+
+  <div style="display: flex; flex-wrap: wrap; flex: 1">
+    <nav aria-label="Scenarios" style="flex: 1 1 220px; max-width: 260px; background: #FFFFFF; border-right: 1px solid #DDE0EA; padding: 20px 12px; box-sizing: border-box">
+      <div style="font-size: 12px; font-weight: 600; color: #5A6178; letter-spacing: 0.05em; padding: 0 12px 8px">SCENARIOS</div>
+      <a href="#" style="display: block; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #151A2D">
+        <div style="font-size: 14px; font-weight: 500">Device list</div><div style="font-size: 12px; color: #5A6178">Over-fetching</div></a>
+      <a href="#" aria-current="page" style="display: block; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #151A2D; background: #ECEEFD">
+        <div style="font-size: 14px; font-weight: 600; color: #2A3AA8">Device detail</div><div style="font-size: 12px; color: #4A5170">Round trips</div></a>
+      <a href="#" style="display: block; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #151A2D">
+        <div style="font-size: 14px; font-weight: 500">Model lookup</div><div style="font-size: 12px; color: #5A6178">Caching</div></a>
+      <a href="#" style="display: block; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #151A2D">
+        <div style="font-size: 14px; font-weight: 500">N+1 lab</div><div style="font-size: 12px; color: #5A6178">Batching</div></a>
+      <div style="margin: 20px 12px 0; padding-top: 16px; border-top: 1px solid #DDE0EA; font-size: 12px; font-weight: 600; color: #5A6178; letter-spacing: 0.05em">SAVED RUNS</div>
+      <div style="padding: 8px 12px; font-size: 13px; color: #4A5170; line-height: 1.8">REST, mobile network<br>GraphQL, mobile network</div>
+    </nav>
+
+    <main style="flex: 999 1 560px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+        <div>
+          <h1 style="margin: 0; font-size: 24px; font-weight: 600">Device detail: round trips</h1>
+          <p style="margin: 4px 0 0; font-size: 14px; color: #4A5170">One device with its customer, model, alerts and each alert's technician.</p>
+        </div>
+        <div role="group" aria-label="Mode" style="display: flex; background: #E4E6EF; border-radius: 10px; padding: 4px">
+          <button type="button" style="font: inherit; font-size: 14px; padding: 10px 16px; min-height: 40px; border: 0; background: transparent; border-radius: 7px; color: #3A4160">REST</button>
+          <button type="button" aria-pressed="true" style="font: inherit; font-size: 14px; font-weight: 600; padding: 10px 16px; min-height: 40px; border: 0; background: #FFFFFF; border-radius: 7px; color: #151A2D; box-shadow: 0 1px 2px rgba(21,26,45,0.12)">GraphQL + DataLoader</button>
+        </div>
+      </div>
+
+      <section style="background: #FFFFFF; border: 1px solid #DDE0EA; border-radius: 12px; overflow: hidden">
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid #DDE0EA; gap: 12px; flex-wrap: wrap">
+          <div style="display: flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+            <span style="background: #E6F4EC; color: #146C3B; padding: 3px 8px; border-radius: 5px; font-weight: 500">POST</span><span>/graphql</span>
+            <span style="color: #5A6178">x-dataloader: on</span>
+          </div>
+          <button type="button" style="font: inherit; font-size: 14px; font-weight: 600; padding: 10px 18px; min-height: 40px; border: 0; background: #3B4FD9; color: #FFFFFF; border-radius: 8px; display: flex; align-items: center; gap: 8px">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M7 4l13 8-13 8z"></path></svg>Run
+          </button>
+        </div>
+        <pre style="margin: 0; padding: 16px 20px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.6; color: #2A3150; background: #FAFBFD; overflow-x: auto">{
+  device(id: 1) {
+    id
+    nickname
+    status
+    customer { id name email }
+    model { id name manufacturer }
+    alerts {
+      id
+      severity
+      message
+      technician { id name }
+    }
+  }
+}</pre>
+      </section>
+
+      <section style="background: #FFFFFF; border: 1px solid #DDE0EA; border-radius: 12px; padding: 20px">
+        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; align-items: baseline">
+          <h2 style="margin: 0; font-size: 15px; font-weight: 600">Network waterfall</h2>
+          <span style="font-size: 12px; color: #5A6178">Network 150 ms per request. Bars are example timings.</span>
+        </div>
+        <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px">
+          <div style="font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: #5A6178">REST: up to 9 requests in 3 steps</div>
+            <div style="display: flex; align-items: center; gap: 12px">
+              <span style="flex: 0 0 230px; color: #3A4160; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">1  GET /api/devices/1</span>
+              <div style="flex: 1; height: 14px; background: #F0F1F6; border-radius: 3px; position: relative">
+                <div style="position: absolute; top: 0; bottom: 0; left: 0%; width: 30%; background: #E07A2E; border-radius: 3px"></div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px">
+              <span style="flex: 0 0 230px; color: #3A4160; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">2  GET /api/customers/:id</span>
+              <div style="flex: 1; height: 14px; background: #F0F1F6; border-radius: 3px; position: relative">
+                <div style="position: absolute; top: 0; bottom: 0; left: 31%; width: 30%; background: #E07A2E; border-radius: 3px"></div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px">
+              <span style="flex: 0 0 230px; color: #3A4160; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">2  GET /api/models/:id</span>
+              <div style="flex: 1; height: 14px; background: #F0F1F6; border-radius: 3px; position: relative">
+                <div style="position: absolute; top: 0; bottom: 0; left: 31%; width: 29%; background: #E07A2E; border-radius: 3px"></div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px">
+              <span style="flex: 0 0 230px; color: #3A4160; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">2  GET /api/devices/1/alerts</span>
+              <div style="flex: 1; height: 14px; background: #F0F1F6; border-radius: 3px; position: relative">
+                <div style="position: absolute; top: 0; bottom: 0; left: 31%; width: 31%; background: #E07A2E; border-radius: 3px"></div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px">
+              <span style="flex: 0 0 230px; color: #3A4160; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">3  GET /api/technicians/:id</span>
+              <div style="flex: 1; height: 14px; background: #F0F1F6; border-radius: 3px; position: relative">
+                <div style="position: absolute; top: 0; bottom: 0; left: 63%; width: 30%; background: #E07A2E; border-radius: 3px"></div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px">
+              <span style="flex: 0 0 230px; color: #3A4160; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">3  GET /api/technicians/:id</span>
+              <div style="flex: 1; height: 14px; background: #F0F1F6; border-radius: 3px; position: relative">
+                <div style="position: absolute; top: 0; bottom: 0; left: 63%; width: 31%; background: #E07A2E; border-radius: 3px"></div>
+              </div>
+            </div>
+          <div style="font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: #5A6178; margin-top: 8px">GraphQL + DataLoader: 1 request</div>
+          <div style="display: flex; align-items: center; gap: 12px">
+            <span style="flex: 0 0 230px; color: #3A4160">POST /graphql</span>
+            <div style="flex: 1; height: 14px; background: #F0F1F6; border-radius: 3px; position: relative">
+              <div style="position: absolute; top: 0; bottom: 0; left: 0; width: 36%; background: #3B4FD9; border-radius: 3px"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <aside aria-label="Inspector" style="flex: 1 1 300px; max-width: 340px; background: #FFFFFF; border-left: 1px solid #DDE0EA; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+      <section>
+        <h2 style="margin: 0; font-size: 12px; font-weight: 600; color: #5A6178; letter-spacing: 0.05em">ENVIRONMENT</h2>
+        <label for="sb-preset" style="display: block; font-size: 13px; margin-top: 12px; color: #3A4160">Preset</label>
+        <select id="sb-preset" style="font: inherit; font-size: 14px; width: 100%; margin-top: 4px; padding: 10px; min-height: 44px; border: 1px solid #DDE0EA; border-radius: 8px; background: #FFFFFF"><option>Mobile network</option><option>Localhost</option><option>Slow database</option><option>Both slow</option></select>
+        <label for="sb-net" style="display: flex; justify-content: space-between; font-size: 13px; margin-top: 14px"><span>Network</span><span style="font-family: 'JetBrains Mono', monospace">150 ms</span></label>
+        <input id="sb-net" type="range" min="0" max="200" value="150" style="width: 100%; accent-color: #3B4FD9">
+        <label for="sb-db" style="display: flex; justify-content: space-between; font-size: 13px; margin-top: 8px"><span>Database</span><span style="font-family: 'JetBrains Mono', monospace">0 ms</span></label>
+        <input id="sb-db" type="range" min="0" max="50" value="0" style="width: 100%; accent-color: #3B4FD9">
+      </section>
+      <section>
+        <h2 style="margin: 0; font-size: 12px; font-weight: 600; color: #5A6178; letter-spacing: 0.05em">LAST RUN</h2>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px">
+          <div style="background: #F3F4F8; border-radius: 8px; padding: 12px"><div style="font-size: 12px; color: #4A5170">HTTP requests</div><div style="font-size: 24px; font-weight: 600">1</div></div>
+          <div style="background: #F3F4F8; border-radius: 8px; padding: 12px"><div style="font-size: 12px; color: #4A5170">SQL queries</div><div style="font-size: 24px; font-weight: 600">5</div></div>
+          <div style="background: #F3F4F8; border-radius: 8px; padding: 12px"><div style="font-size: 12px; color: #4A5170">Time</div><div style="font-size: 18px; font-weight: 600">[TIME]</div></div>
+          <div style="background: #F3F4F8; border-radius: 8px; padding: 12px"><div style="font-size: 12px; color: #4A5170">Transferred</div><div style="font-size: 18px; font-weight: 600">[SIZE]</div></div>
+        </div>
+      </section>
+      <section>
+        <h2 style="margin: 0; font-size: 12px; font-weight: 600; color: #5A6178; letter-spacing: 0.05em">SQL LOG</h2>
+        <ol style="margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.45; color: #2A3150">
+          <li style="background: #F7F8FB; border-radius: 6px; padding: 8px 10px">SELECT ... FROM devices WHERE id = $1</li>
+          <li style="background: #F7F8FB; border-radius: 6px; padding: 8px 10px">SELECT ... FROM customers WHERE id = ANY($1::int[])</li>
+          <li style="background: #F7F8FB; border-radius: 6px; padding: 8px 10px">SELECT ... FROM device_models WHERE id = ANY($1::int[])</li>
+          <li style="background: #F7F8FB; border-radius: 6px; padding: 8px 10px">SELECT ... FROM alerts WHERE device_id = ANY($1::int[])</li>
+          <li style="background: #F7F8FB; border-radius: 6px; padding: 8px 10px">SELECT ... FROM technicians WHERE id = ANY($1::int[])</li>
+        </ol>
+      </section>
+    </aside>
+  </div>
+</div>
+</body>
+</html>
