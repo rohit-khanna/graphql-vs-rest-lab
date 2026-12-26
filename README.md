@@ -21,7 +21,7 @@ All data is invented.
 | Database and seed data | Yes |
 | REST API | Yes |
 | GraphQL API | Yes |
-| Web app | Not yet |
+| Web app | Yes, all 4 screens |
 
 ## Requirements
 
@@ -49,6 +49,37 @@ cd server
 npm install
 npm run dev        # http://127.0.0.1:4000, restarts when files change
 ```
+
+## Start the web app
+
+Keep the server running, then in a second terminal:
+
+```sh
+cd app
+npm install
+npm run dev        # http://localhost:5173
+```
+
+Pick a screen, press **Run** for each mode (or **Run all**), and compare the numbers. Each count shows what the lab expects, so you can see at a glance if a result is off. Use the latency presets or sliders to see how extra requests and queries add up on a slower network or database.
+
+| Screen | What it shows |
+|---|---|
+| Device list | Over-fetching: REST returns every field, GraphQL only the 5 the list needs |
+| Device detail | Round trips: REST needs up to 9 requests in 3 steps, GraphQL needs 1 |
+| Model lookup | Caching: the browser caches the REST response, but not GraphQL POST requests |
+| N+1 lab | 351 SQL queries without DataLoader, 4 with it, 1 for the REST dashboard endpoint |
+
+For the Model lookup screen, keep "Disable cache" off in your browser's developer tools.
+
+| Column | Meaning |
+|---|---|
+| Requests | HTTP requests that reached the server |
+| SQL queries | SQL statements the server sent to Postgres |
+| Response | Size of the response bodies |
+| Transferred | Bytes over the network (0 when the browser cache answers) |
+| Time | From the click until all data is ready |
+
+Query counts are exact. Times change a little between runs.
 
 ## REST API
 
