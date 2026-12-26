@@ -1,0 +1,22 @@
+# Only Postgres runs in Docker. The server and the app run on your machine.
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      # Local lab database only. Do not reuse these values anywhere real.
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: lab
+      POSTGRES_DB: lab
+    ports:
+      - "5432:5432"
+    volumes:
+      # Postgres 18+ keeps its data under /var/lib/postgresql.
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "lab", "-d", "lab"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  pgdata:
