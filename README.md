@@ -24,14 +24,6 @@ All data is invented.
 |---|---|
 | ![Model lookup: caching](docs/screenshots/model-lookup.png) | ![N+1 lab: 351 SQL queries without DataLoader, 4 with it](docs/screenshots/n-plus-one.png) |
 
-## Status
-
-| Part | Ready |
-|---|---|
-| Database and seed data | Yes |
-| REST API | Yes |
-| GraphQL API | Yes |
-| Web app | Yes, all 4 screens |
 
 ## Requirements
 
